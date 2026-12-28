@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Evolve
 // @namespace    http://tampermonkey.net/
-// @version      3.3.1.137
+// @version      3.3.1.138
 // @description  try to take over the world!
 // @downloadURL  https://github.com/Burnside999/evolvescript/raw/master/evolve_automation.user.js
 // @updateURL    https://github.com/Burnside999/evolvescript/raw/master/evolve_automation.meta.js
