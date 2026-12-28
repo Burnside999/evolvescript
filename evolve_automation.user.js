@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Evolve
 // @namespace    http://tampermonkey.net/
-// @version      3.3.1.137
+// @version      3.3.1.138
 // @description  try to take over the world!
 // @downloadURL  https://github.com/Burnside999/evolvescript/raw/master/evolve_automation.user.js
 // @updateURL    https://github.com/Burnside999/evolvescript/raw/master/evolve_automation.meta.js
@@ -6632,7 +6632,9 @@
         buildings.ProximaOrichalcumSphere.overridePowered = -8;
         buildings.ProximaElysaniteSphere.overridePowered = -18;
         // Numbers aren't exactly correct. That's fine - it won't mess with calculations - it's not something we can turn off and on. We just need to know that they *are* power generators, for autobuild, and that's enough for us.
-        // And it doesn't includes Stellar Engine at all. It can generate some power... But only when fully built, and you don't want to build 100 levels of engine just to generate 20MW.
+        // Stellar Engine generates power only when all 100 segments are built. Its powered() reports whole-engine output even during construction.
+        // Keep it out of ordinary power-plant build weighting; the game's real generation is already included in city.power.
+        buildings.BlackholeStellarEngine.overridePowered = 0;
     }
 
     function initialiseRaces() {
